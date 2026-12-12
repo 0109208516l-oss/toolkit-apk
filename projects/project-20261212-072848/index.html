@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متحكم الإشارات الصوتية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="start-screen" class="screen">
+        <div class="icon-container">
+            <svg viewBox="0 0 24 24" width="80" height="80">
+                <path fill="#4CAF50" d="M12,2A3,3 0 0,1 15,5V11A3,3 0 0,1 12,14A3,3 0 0,1 9,11V5A3,3 0 0,1 12,2M19,11C19,14.53 16.39,17.44 13,17.93V21H11V17.93C7.61,17.44 5,14.53 5,11H7A5,5 0 0,0 12,16A5,5 0 0,0 17,11H19Z" />
+            </svg>
+        </div>
+        <h1>متحكم الصوت الذكي</h1>
+        <p>تحكم في هاتفك بالأوامر الصوتية: يمين، شمال، فوق، تحت، اضغط.</p>
+        <button id="btn-start" class="main-btn">ابدأ التشغيل</button>
+        <p class="note">* ملاحظة: يجب بقاء الصفحة مفتوحة لتعمل الأوامر.</p>
+    </div>
+
+    <div id="app-ui" class="screen hidden">
+        <div class="status-bar">
+            <span id="status-dot" class="dot"></span>
+            <span id="status-text">جاري الاستماع...</span>
+        </div>
+
+        <div class="simulation-area">
+            <div id="target-box" class="box">اسحبني بالصوت</div>
+        </div>
+
+        <div class="controls">
+            <div class="log-container">
+                <div id="command-log"></div>
+            </div>
+            <button id="btn-reset" class="secondary-btn">إيقاف وإعادة ضبط</button>
+        </div>
+        
+        <div class="instructions">
+            <h3>الأوامر المتاحة:</h3>
+            <ul>
+                <li>"يمين" / "شمال"</li>
+                <li>"فوق" / "تحت" (براحة / بسرعة)</li>
+                <li>"اضغط"</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
