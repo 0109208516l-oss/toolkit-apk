@@ -9,7 +9,7 @@ on:
         default: ''
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -43,9 +43,21 @@ jobs:
       - name: Build the debug APK
         run: gradle assembleDebug --no-daemon --stacktrace
 
-      - name: Upload the APK
+      - name: Upload the APK as an artifact
         uses: actions/upload-artifact@v4
         with:
           name: apk-${{ inputs.project }}
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
+      - name: Publish the APK as a release asset
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          ls -l app/build/outputs/apk/debug/
+          gh release delete "apk-${{ inputs.project }}" --yes --cleanup-tag || true
+          gh release create "apk-${{ inputs.project }}" \
+            --title "APK - ${{ inputs.project }}" \
+            --notes "بُني تلقائياً من أدواتي. النسخة دي debug، يعني أندرويد هيسأل عن مصدر التطبيق." \
+            app/build/outputs/apk/debug/app-debug.apk
