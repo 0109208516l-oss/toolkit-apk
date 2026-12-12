@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>لعبة الثعبان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div class="stats">
+            <div>النقاط: <span id="score">0</span></div>
+            <div>الأعلى: <span id="high-score">0</span></div>
+        </div>
+
+        <canvas id="gameCanvas"></canvas>
+
+        <div id="controls">
+            <div class="row"><button id="btn-up" class="ctrl-btn">↑</button></div>
+            <div class="row">
+                <button id="btn-right" class="ctrl-btn">→</button>
+                <button id="btn-down" class="ctrl-btn">↓</button>
+                <button id="btn-left" class="ctrl-btn">←</button>
+            </div>
+        </div>
+
+        <div id="overlay" class="overlay">
+            <div id="start-ui">
+                <h1>لعبة الثعبان</h1>
+                <p>استخدم الأسهم للتحرك وأكل النقاط</p>
+                <button id="start-button" class="main-btn">ابدأ اللعب</button>
+            </div>
+            <div id="gameover-ui" class="hidden">
+                <h1>انتهت اللعبة!</h1>
+                <p>النتيجة النهائية: <span id="final-score">0</span></p>
+                <button id="restart-button" class="main-btn">إعادة المحاولة</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
