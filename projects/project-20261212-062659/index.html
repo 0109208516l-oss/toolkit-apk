@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تكتكة مان</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="screen">
+            <h1>لعبة تكتكة</h1>
+            <div class="icon">❌⭕</div>
+            <button id="btn-start" class="main-btn">ابدأ اللعب</button>
+        </div>
+
+        <!-- شاشة اللعبة -->
+        <div id="game-screen" class="screen hidden">
+            <div class="scoreboard">
+                <div class="score-box" id="p1-box">لاعب X: <span id="score-x">0</span></div>
+                <div class="score-box" id="p2-box">لاعب O: <span id="score-o">0</span></div>
+            </div>
+            <div id="turn-indicator">دور اللاعب: <span id="current-turn">X</span></div>
+            <div class="grid" id="board">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="result-overlay" class="overlay hidden">
+            <div class="result-card">
+                <h2 id="result-message">فاز اللاعب X!</h2>
+                <button id="btn-reset" class="main-btn">إعادة اللعب</button>
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
