@@ -1,0 +1,51 @@
+name: build-apk
+
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Folder under projects/ to package'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the project folder
+        run: |
+          set -e
+          test -d "projects/${{ inputs.project }}" || { echo "missing projects/${{ inputs.project }}"; exit 1; }
+          ls -la "projects/${{ inputs.project }}"
+
+      - name: Copy the project into the app assets
+        run: |
+          set -e
+          rm -rf app/src/main/assets/www
+          mkdir -p app/src/main/assets/www
+          cp -r "projects/${{ inputs.project }}/." app/src/main/assets/www/
+          ls -la app/src/main/assets/www
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build the debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk-${{ inputs.project }}
+          path: app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
