@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>لعبة الثعبان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="header">
+      <h1>🐍 لعبة الثعبان</h1>
+      <div class="stats">
+        <div class="stat-card">
+          <span class="stat-label">النقاط</span>
+          <span id="score" class="stat-value">0</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">أعلى نتيجة</span>
+          <span id="high-score" class="stat-value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <div class="canvas-wrapper">
+        <canvas id="game-canvas" width="300" height="300"></canvas>
+
+        <div id="start-screen" class="overlay">
+          <h2>مرحباً بك!</h2>
+          <p>استخدم الأسهم أو الأزرار للتوجيه وأكل الطعام</p>
+          <button id="start-btn" class="main-btn">ابدأ اللعب 🎮</button>
+        </div>
+
+        <div id="game-over-screen" class="overlay hidden">
+          <h2>انتهت اللعبة! 💥</h2>
+          <div class="final-score-box">
+            <span>النتيجة النهائية:</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <p id="new-record-msg" class="new-record hidden">✨ رقم قياسي جديد! ✨</p>
+          <button id="restart-btn" class="main-btn">إعادة اللعب 🔄</button>
+        </div>
+      </div>
+    </main>
+
+    <footer class="controls-area">
+      <div class="dpad">
+        <button id="btn-up" class="dpad-btn up" aria-label="أعلى">▲</button>
+        <button id="btn-left" class="dpad-btn left" aria-label="يسار">◀</button>
+        <button id="btn-down" class="dpad-btn down" aria-label="أسفل">▼</button>
+        <button id="btn-right" class="dpad-btn right" aria-label="يمين">▶</button>
+      </div>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
