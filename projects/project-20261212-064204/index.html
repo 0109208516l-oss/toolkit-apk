@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لعبة تكتكة (إكس أو)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- شاشة البداية -->
+        <div id="start-screen" class="screen active">
+            <h1>لعبة تكتكة</h1>
+            <p>تحدَّ صديقك في لعبة إكس-أو الكلاسيكية</p>
+            <button id="start-btn" class="main-btn">ابدأ اللعب</button>
+        </div>
+
+        <!-- شاشة اللعبة -->
+        <div id="game-screen" class="screen">
+            <div class="status-bar">
+                <div id="turn-indicator">دور اللاعب: <span id="current-player-name">X</span></div>
+            </div>
+            <div class="grid" id="grid">
+                <div class="cell" data-index="0"></div>
+                <div class="cell" data-index="1"></div>
+                <div class="cell" data-index="2"></div>
+                <div class="cell" data-index="3"></div>
+                <div class="cell" data-index="4"></div>
+                <div class="cell" data-index="5"></div>
+                <div class="cell" data-index="6"></div>
+                <div class="cell" data-index="7"></div>
+                <div class="cell" data-index="8"></div>
+            </div>
+        </div>
+
+        <!-- شاشة النتيجة -->
+        <div id="result-screen" class="screen">
+            <h2 id="result-message">الفائز هو X!</h2>
+            <button id="restart-btn" class="main-btn">العودة للرئيسية</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
