@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>لعبة الثعبان</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="game-header">
+      <h1>لعبة الثعبان 🐍</h1>
+      <div class="score-board">
+        <div class="score-card">
+          <span class="label">النتيجة</span>
+          <span id="current-score" class="value">0</span>
+        </div>
+        <div class="score-card highlight">
+          <span class="label">أعلى نتيجة</span>
+          <span id="high-score" class="value">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="game-area">
+      <div class="canvas-container">
+        <canvas id="game-canvas" width="400" height="400"></canvas>
+      </div>
+    </main>
+
+    <section class="controls-section">
+      <div class="dpad">
+        <button id="btn-up" class="dbtn up" aria-label="أعلى">⬆️</button>
+        <div class="dpad-middle">
+          <button id="btn-right" class="dbtn right" aria-label="يمين">➡️</button>
+          <button id="btn-down" class="dbtn down" aria-label="أسفل">⬇️</button>
+          <button id="btn-left" class="dbtn left" aria-label="يسار">⬅️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Overlay Modal for Game Over -->
+    <div id="modal-overlay" class="modal-overlay hidden">
+      <div class="modal-box">
+        <h2 class="modal-title">انتهت اللعبة! 💥</h2>
+        <div class="modal-score-info">
+          <p>النتيجة: <strong id="final-score">0</strong></p>
+          <p id="new-record-tag" class="record-tag hidden">🎉 رقم قياسي جديد!</p>
+        </div>
+        <button id="restart-btn" class="restart-btn">إعادة اللعب 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
